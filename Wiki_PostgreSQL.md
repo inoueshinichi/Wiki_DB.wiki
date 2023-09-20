@@ -1,7 +1,7 @@
 # PostgreSQL
 
 ## インストール
-+ DB: `$ sudo apt[yum] install postgresql<version>`
++ DB: `$ sudo apt[yum] install postgresql{version}`
 + サービス(サーバ): `$ sudo apt[yum] install postgresql-server`
 
 ## Version
@@ -16,11 +16,15 @@
 ## ログインユーザの作成
 ```
 $ sudo -u postgres -i psql
-postgres=# create user <user> with password '<password>';
-postgres=# create database <database> owner <user>;
+postgres=# create user {user} with password '{password}';
+postgres=# create database {database} owner {user};
 postgres=# \q
 ```
 
 ## 基本コマンド
 + データベース一覧を表示: `$ psql -l`
-+ 
++ データベースを指定して接続: `$ psql -d {database}`
++ テーブル一覧の表示: `<database>=# \dt;`
++ テーブル構造の表示: `<database>=# \d {table};`
++ テーブル内データの一覧表示: `<database>=# select * from {table};`
++ データの更新: `<database>=# update {table} set {update_contents};`
