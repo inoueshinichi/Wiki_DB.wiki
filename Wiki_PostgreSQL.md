@@ -21,6 +21,10 @@ postgres=# create database {database} owner {user};
 postgres=# \q
 ```
 
+## 接続
++ デフォルトのデータベースに接続: `$ psql -d postgres`
++ データベースとユーザー名を指定して接続: `$ psql -d {database} -U {user}`
+
 ## 基本コマンド
 + データベース一覧を表示: `$ psql -l`
 + データベースを指定して接続: `$ psql -d {database}`
@@ -28,3 +32,9 @@ postgres=# \q
 + テーブル構造の表示: `<database>=# \d {table};`
 + テーブル内データの一覧表示: `<database>=# select * from {table};`
 + データの更新: `<database>=# update {table} set {update_contents};`
++ データの削除: `<database>=# delete from {table} where {condition};`
++ テーブルオーナーの変更: `<database>=# alter table {table} owner to {owner};`
++ カラムの追加: `<database>=# alter table {table} add {column} {data_type};`
++ カラムの削除: `<database>=# alter table {table} drop {column};`
++ カラムの変更: `<database>=# alter table {table} rename {column} to {new_column};`
++ カラムのデータ型を変更する: `<database>=# alter table {table} alter {column} type {data_type};`
