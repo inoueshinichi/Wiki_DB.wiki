@@ -17,7 +17,7 @@
 | サービスの起動 | `$ sudo systemctl start postgresql` |
 | サービス起動状況確認 | `$ sudo systemctl status postgresql` |
 
-## ログインユーザの作成
+## データベースの作成とログインユーザの作成
 ```
 $ sudo -u postgres -i psql
 postgres=# create user {user} with password '{password}';
@@ -28,6 +28,7 @@ postgres=# \q
 ## 接続
 | 指示 | コマンド |
 | :-- | :-- |
+| データベースへの接続 | `$ psql -d {dbname}` |
 | デフォルトのデータベースに接続 | `$ psql -d postgres` |
 | データベースとユーザー名を指定して接続 | `$ psql -d {database} -U {user}` |
 
