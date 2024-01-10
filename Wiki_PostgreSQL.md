@@ -17,11 +17,22 @@
 | サービスの起動 | `$ sudo systemctl start postgresql` |
 | サービス起動状況確認 | `$ sudo systemctl status postgresql` |
 
-## データベースの作成とログインユーザの作成
+## データベース一覧の確認
 ```
-$ sudo -u postgres -i psql
-postgres=# create user {user} with password '{password}';
-postgres=# create database {database} owner {user};
+$ psql -U postgres -l
+```
+
+## ログインユーザの作成
+```
+$ psql -U postgres -d postgres
+postgres=# CREATE USER {user} WITH PASSWORD {password};
+postgres=# \q
+```
+
+## データベースの作成
+```
+$ psql -U postgres -d postgres
+postgres=# CREATE DATABASE {database} OWNER {user}
 postgres=# \q
 ```
 
