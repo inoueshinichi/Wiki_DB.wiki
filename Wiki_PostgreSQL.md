@@ -41,20 +41,18 @@ postgres=# \q
 | :-- | :-- |
 | データベースへの接続 | `$ psql -d {dbname}` |
 | デフォルトのデータベースに接続 | `$ psql -d postgres` |
-| データベースとユーザー名を指定して接続 | `$ psql -d {database} -U {user}` |
+| ユーザー名とデータベースを指定して接続 | `$ psql -U {user}　-d {database}` |
 
 ## 基本コマンド
 | 指示 | コマンド |
 | :-- | :-- |
-| データベース一覧を表示 | `$ psql -l` |
-| データベースを指定して接続 | `$ psql -d {database}` |
 | テーブル一覧の表示 | `<database>=# \dt;` |
 | テーブル構造の表示 | `<database>=# \d {table};` |
-| テーブル内データの一覧表示 | `<database>=# select * from {table};` |
-| データの更新 | `<database>=# update {table} set {update_contents};` |
-| データの削除 | `<database>=# delete from {table} where {condition};` |
-| テーブルオーナーの変更 | `<database>=# alter table {table} owner to {owner};` |
-| カラムの追加 | `<database>=# alter table {table} add {column} {data_type};` |
-| カラムの削除 | `<database>=# alter table {table} drop {column};` |
-| カラムの変更 | `<database>=# alter table {table} rename {column} to {new_column};` |
-| カラムのデータ型を変更する | `<database>=# alter table {table} alter {column} type {data_type};` |
+| テーブル内データの一覧表示 | `<database>=# SELECT * FROM {table};` |
+| データの更新 | `<database>=# UPDATE {table} SET {update_contents};` |
+| データの削除 | `<database>=# DELETE * FROM {table} WHERE {condition};` |
+| テーブルオーナーの変更 | `<database>=# ALERT TABLE {table} OWNER TO {owner};` |
+| カラムの追加 | `<database>=# ALTER TABLE {table} ADD {column} {data_type};` |
+| カラムの削除 | `<database>=# ALTER TABLE {table} DROP {column};` |
+| カラムの変更 | `<database>=# ALTER TABLE {table} RENAME {column} TO {new_column};` |
+| カラムのデータ型を変更する | `<database>=# ALTER TABLE {table} ALTER {column} TYPE {data_type};` |
