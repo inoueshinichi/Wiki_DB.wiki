@@ -68,3 +68,51 @@ postgres=# \q
 | カラムの削除 | `<database>=# ALTER TABLE {table} DROP {column};` |
 | カラムの変更 | `<database>=# ALTER TABLE {table} RENAME {column} TO {new_column};` |
 | カラムのデータ型を変更する | `<database>=# ALTER TABLE {table} ALTER {column} TYPE {data_type};` |
+
+# pg-promiseライブラリ(Node.js)からのアクセス方法
+
+## pg-promise
+```
+$ npm install pg-promise
+
+postgre_db.js
+
+const pgp = require('pg-promise');
+let makeDB = pgp({
+  // Initialization Options
+  // see https://vitaly-t.github.io/pg-promise/module-pg-promise.html
+  pgFormatting,
+  pgNative,
+  promiseLib,
+  capSQL,
+  schema,
+  noWarnings,
+  connect,
+  disconnect,
+  query,
+  receive,
+  task,
+  transact,
+  error,
+  extend
+});
+
+const postgreConfig = {
+  // connectionString: "postgres://{user}:{passwd}@{host}:{port}/{database}?ssl={ssl}&application_name={your-app-name}&fallback_application_name={your-falback-app-name}&client_encoding={encoding}"
+  host: "localhost",
+  port: 5432,
+  database: "postgres", // default DB
+  user: "postgres", // default User
+  password: "your-secret-passwd",
+  ssl: true,
+  binary: false, // Binary Result Mode
+  client_encoding: "utf-8",
+  application_name: "your-app-name",
+  fallback_application_name: "your-fallback-app-name",
+  idleTimeoutMillis: 60000 // 60秒
+  max: 30 // Max size pool
+};
+
+
+```
+
