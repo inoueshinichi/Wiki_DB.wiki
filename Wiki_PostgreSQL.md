@@ -109,10 +109,71 @@ const postgreConfig = {
   client_encoding: "utf-8",
   application_name: "your-app-name",
   fallback_application_name: "your-fallback-app-name",
-  idleTimeoutMillis: 60000 // 60秒
+  idleTimeoutMillis: 60000 // 60s
   max: 30 // Max size pool
+  query_timeout: 100 // 100 ms
+  keepAlive: true, // keep TCP Alive
+  allowExitIdle: true
 };
 
+// PostgreDB
+let pg = null;
 
+// PostgreDB接続
+const connectPostgre = () => {
+    if (!pg) {
+        // `postgres`DBに接続
+        pg = makeDB(config.postgreConfig);
+    }
+    return pg;
+};
+
+// PostgreDBの初期化
+const initPostgreDB = async () => {
+    if (!pg) {
+        return;
+    }
+
+    // `postgres`DBに接続中
+    const dbname = 'sns';
+    const tablename = 'Account';
+
+    try {
+        // `sns`DBを作成
+        await pg.any('CREATE DATABASE $1:name', [dbname]);
+        console.log('[Success] create db: ', dbname);
+
+        // PostgreSQL DB との接続を一旦切断
+        // pg.$pool.end();
+        // makeDB.end();
+
+        // `sns`DBに再接続
+        config.postgreConfig.database = dbname; // sns
+        pg = makeDB(config.postgreConfig);
+
+        // Accountテーブル作成
+        await pg.any("CREATE TABLE $1:name (\
+            user_id INTEGER NOT NULL, \
+            name VARCHAR(256) NOT NULL, \
+            hash INTEGER NOT NULL, \
+            token INTEGER, \
+            friends INTEGER, \
+            register_data DATE, \
+            PRIMARY KEY (user_id)\
+            )", [tablename]);
+
+        // Insert
+        
+
+        // Select
+        const records = await pg.any('SELECT * FROM $1:name', [tablename]);
+        console.log("records", records);
+
+    } catch (e) {
+        console.error(e);
+    }
+
+    console.log('Finish initPostgreDB');
+};
 ```
 
