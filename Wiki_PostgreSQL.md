@@ -9,6 +9,18 @@
 ## Version
 + 10, 11, 12, 13, 14
 
+## 環境変数
+| 環境変数 | 説明 |
+| :-- | :-- |
+| POSTGRES_PASSWORD | 特権ユーザのパスワード (必須) |
+| POSTGRES_USER | 特権ユーザ名(Default: postgres) |
+| POSTGRES_DB | RDBM起動時の初期DB名. (Default: POSTGRES_USER=`postgres`) |
+| POSTGRES_INITDB_ARGS | `postgre initdb`へ送信するオプション(スペース区切り). e.g. `-e POSTGRES_INITDB_ARGS="--data-checksums"` |
+| POSTGRES_INITDB_WALDIR | トランザクションログを保存するディレクトリパス. (Default: PGDATA=`/var/lib/postgresql/data`) |
+| POSTGRES_HOST_AUTH_METHOD | すべてのデータベース・ユーザ・IPアドレスに対するホスト接続時の認証方法を指定する. Default: scram-sha-256 (>=14.x), md5 (<14.x) |
+| PGDATA | DBファイルのディレクトリパス. Default: `/var/lib/postgresql/data` |
+
+
 ## サービス(サーバ)起動
 | 指示 | コマンド |
 | :-- | :-- |
