@@ -59,15 +59,15 @@ postgres=# \q
 | 指示 | コマンド |
 | :-- | :-- |
 | テーブル一覧の表示 | `<database>=# \dt;` |
-| テーブル構造の表示 | `<database>=# \d {table};` |
-| テーブル内データの一覧表示 | `<database>=# SELECT * FROM {table};` |
-| データの更新 | `<database>=# UPDATE {table} SET {update_contents};` |
-| データの削除 | `<database>=# DELETE * FROM {table} WHERE {condition};` |
-| テーブルオーナーの変更 | `<database>=# ALERT TABLE {table} OWNER TO {owner};` |
-| カラムの追加 | `<database>=# ALTER TABLE {table} ADD COLUMN {column} {data_type};` |
-| カラムの削除 | `<database>=# ALTER TABLE {table} DROP COLUMN {column};` |
-| カラムの変更 | `<database>=# ALTER TABLE {table} RENAME {column} TO {new_column};` |
-| カラムのデータ型を変更する | `<database>=# ALTER TABLE {table} ALTER {column} TYPE {data_type};` |
+| テーブル構造の表示 | `<database>=# \d "{table}";` |
+| テーブル内データの一覧表示 | `<database>=# SELECT * FROM "{table}";` |
+| データの更新 | `<database>=# UPDATE {table} SET "{update_contents}";` |
+| データの削除 | `<database>=# DELETE * FROM {table} WHERE "{condition}";` |
+| テーブルオーナーの変更 | `<database>=# ALERT TABLE "{table}" OWNER TO "{owner}";` |
+| カラムの追加 | `<database>=# ALTER TABLE "{table}" ADD COLUMN {column} {data_type};` |
+| カラムの削除 | `<database>=# ALTER TABLE "{table}" DROP COLUMN {column};` |
+| カラムの変更 | `<database>=# ALTER TABLE "{table}" RENAME {column} TO {new_column};` |
+| カラムのデータ型を変更する | `<database>=# ALTER TABLE "{table}" ALTER {column} TYPE {data_type};` |
 
 # pg-promiseライブラリ(Node.js)からのアクセス方法
 
