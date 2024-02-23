@@ -27,6 +27,7 @@ CREATE TABLE weather(
 + `INSERT INTO {table} (col1[, col2, ...]) VALUES(val1[, val2, ...])`
 
 ```
-
-
+INSERT INTO weather (city, temp_lo, temp_hi, prep, date)
+  VALUES ('San Francisco', 46, 50, 0.25, '1994-11-27')
 ```
+
