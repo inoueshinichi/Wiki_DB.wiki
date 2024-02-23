@@ -53,4 +53,64 @@ INSERT INTO weather (city, temp_lo, temp_hi, prep, date)
 + SELECT weather.city, weather.temp_lo, weather.temp_hi, weather.prep, weather.date, cities.location FROM weather, cities WHERE cities.name = weather.city
 + SELECT * FROM weather INNER JOIN cities ON (weather.city = cities.name)
 + SELECT * FROM weather LEFT OUTER JOIN cities ON (weather.city = cities.name)
-* 
+
+#### 内部結合
+
+#### 外部結合
+
+##### 左側外部結合
++ 左外部結合の左側に位置するテーブルは、少なくとも1回出力される。
++ 一致しない右側テーブルの列のセルにはNULLに置換される。
+
+##### 右側外部結合
++ 
+
+##### 完全外部結合
+
+
+#### 自己結合
++ 
+
+```
+SELECT w1.city, w1.temp_lo AS low, w1.temp_hi AS high, w2.city, w2.temp_lo, w2.temp_hi AS high
+FROM weather w1, weather w2
+WHERE w1.temp_lo < w2.temp_lo
+AND w1.temp_hi > w2.temp_hi
+```
+
+```
+SELECT * FROM weather w, cities c WHERE w.city = c.name
+```
+
+## 集約関数
++ WHERE句で使用禁止.
++ max
++ min
++ sum
++ count
++ e.g. `SELECT max(temp_lo) FROM weather`
+
+## 副問い合わせ
++ 副問い合わせで、WHERE句で集約関数を使えたと想定するケースと同じ効果を得ることができる
+
+```
+// NG
+SELECT city FROM weather WHERE temp_lo = max(temp_lo)
+
+// OK
+SELECT city FROM weather WHERE temp_lo = (SELECT max(temp_lo) FROM weather)
+```
+
+### GROUP BY句 
++ 都市ごとに最低気温の最大値を求める
+```
+SELECT city, max(temp_lo) FROM weather GROUP BY city
+```
+
+### HAVING句
++ GOURP BYで集約した各行に条件フィルタを適用する
+```
+SELECT city, max(temp_lo) FROM weather GROUP BY city HAVING max(temp_lo) < 40
+```
+
+### LIKE句
