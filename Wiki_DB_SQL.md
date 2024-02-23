@@ -84,6 +84,7 @@ SELECT * FROM weather w, cities c WHERE w.city = c.name
 
 ### WHERE句
 + グループ化や集約前に行を条件で選択
++ `=, <>, <, <=, >, >=, IN, EXISTS`
 
 ### GROUP BY句 
 + 都市ごとに最低気温の最大値を求める
@@ -126,4 +127,19 @@ SELECT city FROM weather WHERE temp_lo = max(temp_lo)
 // OK
 SELECT city FROM weather WHERE temp_lo = (SELECT max(temp_lo) FROM weather)
 ```
+
+## 更新
++ `UPDATE {table} SET {col1} = {val1}[, {col2} = {val2}]`
+
+```
+UPDATE weather SET temp_hi = temp_hi - 2, temp_lo = temp_lo - 2
+  WHERE data > '1994-11-28'
+```
+
+## 削除
++ DELETE FROM {table} WHERE {col} = {val}
+
+### テーブル全消し(やってはいけない)
++ DELETE FROM {table}
+
 
