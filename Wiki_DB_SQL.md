@@ -82,6 +82,32 @@ AND w1.temp_hi > w2.temp_hi
 SELECT * FROM weather w, cities c WHERE w.city = c.name
 ```
 
+### WHERE句
++ グループ化や集約前に行を条件で選択
+
+### GROUP BY句 
++ 都市ごとに最低気温の最大値を求める
+```
+SELECT city, max(temp_lo) FROM weather GROUP BY city
+```
+
+### HAVING句
++ GOURP BYで集約した各行に条件フィルタを適用する
+```
+SELECT city, max(temp_lo) FROM weather GROUP BY city HAVING max(temp_lo) < 40
+```
+
+### LIKE句
++ パターンマッチング
+
+```
+SELECT city, max(temp_lo) FROM weather
+  WHERE city LIKE 'S%'(1)
+  GROUP BY city
+  HAVING max(temp_lo) < 40
+```
+
+
 ## 集約関数
 + WHERE句で使用禁止.
 + max
@@ -101,16 +127,3 @@ SELECT city FROM weather WHERE temp_lo = max(temp_lo)
 SELECT city FROM weather WHERE temp_lo = (SELECT max(temp_lo) FROM weather)
 ```
 
-### GROUP BY句 
-+ 都市ごとに最低気温の最大値を求める
-```
-SELECT city, max(temp_lo) FROM weather GROUP BY city
-```
-
-### HAVING句
-+ GOURP BYで集約した各行に条件フィルタを適用する
-```
-SELECT city, max(temp_lo) FROM weather GROUP BY city HAVING max(temp_lo) < 40
-```
-
-### LIKE句
