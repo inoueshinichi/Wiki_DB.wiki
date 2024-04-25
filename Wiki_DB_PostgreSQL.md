@@ -69,6 +69,24 @@ postgres=# \q
 | カラムの変更 | `<database>=# ALTER TABLE "{table}" RENAME {column} TO {new_column};` |
 | カラムのデータ型を変更する | `<database>=# ALTER TABLE "{table}" ALTER {column} TYPE {data_type};` |
 
+## DCL (Data Control Language)
++ COMMIT
++ ROLLBACK
++ GRANT
++ REVOKE
+
+## DLL (Data Definition Language)
++ CREATE
++ DROP
++ ALTER
+
+## DML (Data Manipulation Language)
++ SELECT
++ UPDATE
++ INSERT
++ DELETE
+
+
 # pg-promiseライブラリ(Node.js)からのアクセス方法
 
 ## pg-promise
