@@ -17,7 +17,7 @@
 | POSTGRES_DB | RDBM起動時の初期DB名. (Default: POSTGRES_USER=`postgres`) |
 | POSTGRES_INITDB_ARGS | `postgre initdb`へ送信するオプション(スペース区切り). e.g. `-e POSTGRES_INITDB_ARGS="--data-checksums"` |
 | POSTGRES_INITDB_WALDIR | トランザクションログを保存するディレクトリパス. (Default: PGDATA=`/var/lib/postgresql/data`) |
-| POSTGRES_HOST_AUTH_METHOD | すべてのデータベース・ユーザ・IPアドレスに対するホスト接続時の認証方法を指定する. Default: scram-sha-256 (>=14.x), md5 (<14.x) |
+| POSTGRES_HOST_AUTH_METHOD | すべてのデータベース・ユーザ・IPアドレスに対するホスト接続時の認証方法を指定する. Default: scram-sha-256 (>=14.x), md5 (<14.x) <br/> 初期化されていないDBでは, `pg_hba.conf`に設定.<br/> `$ echo "host all all all $POSTGRES_HOST_AUTH_METHOD" >> pg_hba.conf`|
 | PGDATA | DBファイルのディレクトリパス. Default: `/var/lib/postgresql/data` |
 
 
